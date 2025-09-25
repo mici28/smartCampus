@@ -5,13 +5,13 @@
 body{
   margin:0;
   font-family:Inter,system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
-  background:linear-gradient(180deg,#0a1020,#0e1830);
+  background:linear-gradient(180deg,#1a2540,#243a60);
   color:var(--text)
 }
 header{
   position:sticky;
   top:0;
-  background:rgba(11,18,32,.85);
+  background:linear-gradient(180deg,#1a2540,#243a60);
   backdrop-filter:saturate(140%) blur(8px);
   border-bottom:1px solid #1e293b
 }
@@ -125,4 +125,10 @@ footer{opacity:.7;padding:10px 0;font-size:12px;text-align:center}
 
   table th, table td{padding:4px 6px;font-size:12px}
   .pill{font-size:12px;padding:4px 8px}
+}
+
+.logo {
+  width: 150px;
+  height: auto;
+  display: block;
 }
