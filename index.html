@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Campus – IoT nadzor </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Smart Campus</h1>
+  </div>
+</header>
+
+<main class="wrap grid main">
+  <!-- LEFT COLUMN: charts & status -->
+  <section class="grid" style="gap:16px">
+    <div class="card grid controls">
+      <div class="row">
+        <div>
+          <label>EchoStar Term 7</label>
+        </div>
+        <div>
+          <label class="pill">Posljednja 24h</label>
+        </div>
+      </div>
+      <div class="kpi" id="kpi">
+        <!-- KPI cards will be filled by JS -->
+      </div>
+      <div class="legend">
+        <span class="pill">✔️ u granicama</span>
+        <span class="pill bad">⛔ izvan granica</span>
+        <span class="pill warn">— prag (min/max)</span>
+      </div>
+      <div class="row" style="justify-content:flex-end;margin-top:10px">
+        <button id="resetBtn">Osvježi podatke</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Temperatura (°C)</h3>
+      <canvas id="chart-temper"></canvas> <!-- matches JS: els.chartTemp -->
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Pritisak (hPa)</h3>
+      <canvas id="chart-pressure"></canvas> <!-- matches JS: els.chartPress -->
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Vlažnost (%)</h3>
+      <canvas id="chart-humi"></canvas> <!-- matches JS: els.chartHum -->
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN: thresholds & alerts -->
+  <aside class="grid" style="gap:16px">
+    <div class="card">
+      <h3 style="margin-top:0">Opšte stanje</h3>
+      <div id="overall" class="status">—</div> <!-- matches JS: els.overall -->
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Podešavanje pragova senzora</h3>
+      <p class="muted" style="margin-top:-8px;color:var(--muted)">Unesite donju i gornju granicu.</p>
+      <table>
+        <thead>
+          <tr><th>Parametar</th><th>Min</th><th>Max</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Temperatura (°C)</td>
+            <td><input id="min-temper" type="number" step="0.1" class="polje"/></td> <!-- matches JS: els.inputs.temper.min -->
+            <td><input id="max-temper" type="number" step="0.1" class="polje"/></td> <!-- matches JS: els.inputs.temper.max -->
+          </tr>
+          <tr>
+            <td>Pritisak (hPa)</td>
+            <td><input id="min-pressure" type="number" step="1" class="polje"/></td> <!-- matches JS: els.inputs.pressure.min -->
+            <td><input id="max-pressure" type="number" step="1" class="polje"/></td> <!-- matches JS: els.inputs.pressure.max -->
+          </tr>
+          <tr>
+            <td>Vlažnost (%)</td>
+            <td><input id="min-humi" type="number" step="1" class="polje"/></td> <!-- matches JS: els.inputs.humi.min -->
+            <td><input id="max-humi" type="number" step="1" class="polje"/></td> <!-- matches JS: els.inputs.humi.max -->
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="justify-content:flex-end;margin-top:10px">
+        <button id="saveBtn">Sačuvaj pragove</button> <!-- matches JS: els.saveBtn -->
+        <button id="defaultsBtn">Podrazumijevano</button> <!-- matches JS: els.defaultsBtn -->
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Obavještenja / Alarmi</h3>
+      <div class="alerts" id="alerts"></div> <!-- matches JS: els.alerts -->
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Napomena</h3>
+      <ul style="margin-top:-4px"></ul>
+    </div>
+  </aside>
+</main>
+
+<footer class="wrap">© Smart Campus 2025</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
